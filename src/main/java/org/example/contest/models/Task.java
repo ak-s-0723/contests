@@ -7,7 +7,7 @@ import lombok.Setter;
 @Entity
 @Setter
 @Getter
-public class Todo {
+public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -16,9 +16,9 @@ public class Todo {
 
     private boolean completed;
 
-    public Todo() {}
+    public Task() {}
 
-    public Todo(String title, boolean completed) {
+    public Task(String title, boolean completed) {
         this.title = title;
         this.completed = completed;
     }

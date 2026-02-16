@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Setter
 @Getter
-public class TodoRequestDto {
+public class TaskRequestDto {
     private String title;
     private Boolean completed;
 }

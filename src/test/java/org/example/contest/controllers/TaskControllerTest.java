@@ -1,9 +1,9 @@
 package org.example.contest.controllers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.example.contest.dtos.TodoRequestDto;
-import org.example.contest.dtos.TodoResponseDto;
-import org.example.contest.services.TodoService;
+import org.example.contest.dtos.TaskRequestDto;
+import org.example.contest.dtos.TaskResponseDto;
+import org.example.contest.services.TaskService;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,30 +19,30 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 
-@WebMvcTest(controllers = TodoController.class)
-public class TodoControllerTest {
+@WebMvcTest(controllers = TaskController.class)
+public class TaskControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
     @MockBean
-    private TodoService todoService;
+    private TaskService taskService;
 
     @Autowired
     private ObjectMapper objectMapper;
 
     @Test
-    void createTodo_shouldReturn201AndTodo() throws Exception {
-        TodoRequestDto request = new TodoRequestDto();
+    void createTask_shouldReturn201AndTask() throws Exception {
+        TaskRequestDto request = new TaskRequestDto();
         request.setTitle("Write MVC Test");
         request.setCompleted(false);
 
-        TodoResponseDto response = new TodoResponseDto(10L, "Write MVC Test", false);
+        TaskResponseDto response = new TaskResponseDto(10L, "Write MVC Test", false);
 
-        Mockito.when(todoService.createTodo(Mockito.any()))
+        Mockito.when(taskService.createTask(Mockito.any()))
                 .thenReturn(response);
 
-        mockMvc.perform(post("/todos")
+        mockMvc.perform(post("/tasks")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
@@ -52,15 +52,15 @@ public class TodoControllerTest {
     }
 
     @Test
-    void getCompletedTodos_shouldReturnOnlyCompleted() throws Exception {
-        List<TodoResponseDto> completed = List.of(
-                new TodoResponseDto(1L, "Done 1", true),
-                new TodoResponseDto(2L, "Done 2", true)
+    void getCompletedTasks_shouldReturnOnlyCompleted() throws Exception {
+        List<TaskResponseDto> completed = List.of(
+                new TaskResponseDto(1L, "Done 1", true),
+                new TaskResponseDto(2L, "Done 2", true)
         );
 
-        Mockito.when(todoService.getCompletedTodos()).thenReturn(completed);
+        Mockito.when(taskService.getCompletedTasks()).thenReturn(completed);
 
-        mockMvc.perform(get("/todos/completed"))
+        mockMvc.perform(get("/tasks/completed"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[0].completed").value(true))
@@ -68,22 +68,22 @@ public class TodoControllerTest {
     }
 
     @Test
-    void getPendingTodos_shouldReturnOnlyPending() throws Exception {
-        List<TodoResponseDto> pending = List.of(
-                new TodoResponseDto(3L, "Pending 1", false)
+    void getPendingTasks_shouldReturnOnlyPending() throws Exception {
+        List<TaskResponseDto> pending = List.of(
+                new TaskResponseDto(3L, "Pending 1", false)
         );
 
-        Mockito.when(todoService.getPendingTodos()).thenReturn(pending);
+        Mockito.when(taskService.getPendingTasks()).thenReturn(pending);
 
-        mockMvc.perform(get("/todos/pending"))
+        mockMvc.perform(get("/tasks/pending"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].completed").value(false));
     }
 
     @Test
-    void createTodo_shouldFailWhenRequestBodyMissing() throws Exception {
-        mockMvc.perform(post("/todos")
+    void createTask_shouldFailWhenRequestBodyMissing() throws Exception {
+        mockMvc.perform(post("/tasks")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
     }
