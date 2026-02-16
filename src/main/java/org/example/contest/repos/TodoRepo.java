@@ -1,0 +1,10 @@
+package org.example.contest.repos;
+
+import org.example.contest.models.Todo;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface TodoRepo extends JpaRepository<Todo, Long> {
+    List<Todo> findByCompleted(boolean completed);
+}
