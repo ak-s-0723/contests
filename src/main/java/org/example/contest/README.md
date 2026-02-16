@@ -2,9 +2,10 @@
 
 ### Requirements
 1. You need to implement add 3 APIs
-  - An API to create a Todo with title and completion status and return 201 in case of success.
-  - An API with endpoint `/pending` to return all Todos which are pending.
-  - An API with endpoint `/completed` to return all Todos which are completed.
+  - An API with endpoint `/todos` to create a Todo with title and completion status and return 201 in case of success.
+  - An API with endpoint `/todos/pending` to return all Todos which are pending.
+  - An API with endpoint `/todos/completed` to return all Todos which are completed.
+  - Response will be in form of TodoResponseDto
 
 2. You also need to add implement below methods in Todo Service
   - `createTodo` 
